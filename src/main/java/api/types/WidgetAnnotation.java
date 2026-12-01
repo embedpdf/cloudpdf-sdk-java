@@ -116,6 +116,8 @@ public final class WidgetAnnotation {
 
     private final Optional<WidgetAnnotationCheckStyle> checkStyle;
 
+    private final Optional<WidgetAnnotationLayout> layout;
+
     private final Optional<FormFieldRef> field;
 
     private final WidgetAnnotationFieldKind fieldKind;
@@ -170,6 +172,7 @@ public final class WidgetAnnotation {
             WidgetAnnotationTextAlign textAlign,
             Optional<String> caption,
             Optional<WidgetAnnotationCheckStyle> checkStyle,
+            Optional<WidgetAnnotationLayout> layout,
             Optional<FormFieldRef> field,
             WidgetAnnotationFieldKind fieldKind,
             boolean hasMark,
@@ -219,6 +222,7 @@ public final class WidgetAnnotation {
         this.textAlign = textAlign;
         this.caption = caption;
         this.checkStyle = checkStyle;
+        this.layout = layout;
         this.field = field;
         this.fieldKind = fieldKind;
         this.hasMark = hasMark;
@@ -526,6 +530,14 @@ public final class WidgetAnnotation {
     }
 
     @JsonIgnore
+    public Optional<WidgetAnnotationLayout> getLayout() {
+        if (layout == null) {
+            return Optional.empty();
+        }
+        return layout;
+    }
+
+    @JsonIgnore
     public Optional<FormFieldRef> getField() {
         if (field == null) {
             return Optional.empty();
@@ -697,6 +709,12 @@ public final class WidgetAnnotation {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("layout")
+    private Optional<WidgetAnnotationLayout> _getLayout() {
+        return layout;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("field")
     private Optional<FormFieldRef> _getField() {
         return field;
@@ -759,6 +777,7 @@ public final class WidgetAnnotation {
                 && textAlign.equals(other.textAlign)
                 && caption.equals(other.caption)
                 && checkStyle.equals(other.checkStyle)
+                && layout.equals(other.layout)
                 && field.equals(other.field)
                 && fieldKind.equals(other.fieldKind)
                 && hasMark == other.hasMark;
@@ -812,6 +831,7 @@ public final class WidgetAnnotation {
                 this.textAlign,
                 this.caption,
                 this.checkStyle,
+                this.layout,
                 this.field,
                 this.fieldKind,
                 this.hasMark);
@@ -1076,6 +1096,12 @@ public final class WidgetAnnotation {
 
         _FinalStage checkStyle(Nullable<WidgetAnnotationCheckStyle> checkStyle);
 
+        _FinalStage layout(Optional<WidgetAnnotationLayout> layout);
+
+        _FinalStage layout(WidgetAnnotationLayout layout);
+
+        _FinalStage layout(Nullable<WidgetAnnotationLayout> layout);
+
         _FinalStage field(Optional<FormFieldRef> field);
 
         _FinalStage field(FormFieldRef field);
@@ -1153,6 +1179,8 @@ public final class WidgetAnnotation {
         private boolean hasMark;
 
         private Optional<FormFieldRef> field = Optional.empty();
+
+        private Optional<WidgetAnnotationLayout> layout = Optional.empty();
 
         private Optional<WidgetAnnotationCheckStyle> checkStyle = Optional.empty();
 
@@ -1256,6 +1284,7 @@ public final class WidgetAnnotation {
             textAlign(other.getTextAlign());
             caption(other.getCaption());
             checkStyle(other.getCheckStyle());
+            layout(other.getLayout());
             field(other.getField());
             fieldKind(other.getFieldKind());
             hasMark(other.getHasMark());
@@ -1442,6 +1471,31 @@ public final class WidgetAnnotation {
         @JsonSetter(value = "field", nulls = Nulls.SKIP)
         public _FinalStage field(Optional<FormFieldRef> field) {
             this.field = field;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage layout(Nullable<WidgetAnnotationLayout> layout) {
+            if (layout.isNull()) {
+                this.layout = null;
+            } else if (layout.isEmpty()) {
+                this.layout = Optional.empty();
+            } else {
+                this.layout = Optional.of(layout.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage layout(WidgetAnnotationLayout layout) {
+            this.layout = Optional.ofNullable(layout);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "layout", nulls = Nulls.SKIP)
+        public _FinalStage layout(Optional<WidgetAnnotationLayout> layout) {
+            this.layout = layout;
             return this;
         }
 
@@ -2118,6 +2172,7 @@ public final class WidgetAnnotation {
                     textAlign,
                     caption,
                     checkStyle,
+                    layout,
                     field,
                     fieldKind,
                     hasMark,

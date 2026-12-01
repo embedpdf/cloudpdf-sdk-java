@@ -51,7 +51,13 @@ public final class FormFieldUnknown {
 
     private final Optional<String> groupId;
 
+    private final FieldAssignment assignment;
+
+    private final Optional<FieldSignatureLock> lockedBy;
+
     private final Optional<String> purpose;
+
+    private final Optional<String> placeholder;
 
     private final Optional<String> createdBy;
 
@@ -84,7 +90,10 @@ public final class FormFieldUnknown {
             FormValueEntry defaultValueEntry,
             Optional<PdfFieldActions> actions,
             Optional<String> groupId,
+            FieldAssignment assignment,
+            Optional<FieldSignatureLock> lockedBy,
             Optional<String> purpose,
+            Optional<String> placeholder,
             Optional<String> createdBy,
             Optional<OffsetDateTime> createdAt,
             Optional<String> filledBy,
@@ -106,7 +115,10 @@ public final class FormFieldUnknown {
         this.defaultValueEntry = defaultValueEntry;
         this.actions = actions;
         this.groupId = groupId;
+        this.assignment = assignment;
+        this.lockedBy = lockedBy;
         this.purpose = purpose;
+        this.placeholder = placeholder;
         this.createdBy = createdBy;
         this.createdAt = createdAt;
         this.filledBy = filledBy;
@@ -187,12 +199,33 @@ public final class FormFieldUnknown {
         return groupId;
     }
 
+    @JsonProperty("assignment")
+    public FieldAssignment getAssignment() {
+        return assignment;
+    }
+
+    @JsonIgnore
+    public Optional<FieldSignatureLock> getLockedBy() {
+        if (lockedBy == null) {
+            return Optional.empty();
+        }
+        return lockedBy;
+    }
+
     @JsonIgnore
     public Optional<String> getPurpose() {
         if (purpose == null) {
             return Optional.empty();
         }
         return purpose;
+    }
+
+    @JsonIgnore
+    public Optional<String> getPlaceholder() {
+        if (placeholder == null) {
+            return Optional.empty();
+        }
+        return placeholder;
     }
 
     @JsonIgnore
@@ -272,9 +305,21 @@ public final class FormFieldUnknown {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lockedBy")
+    private Optional<FieldSignatureLock> _getLockedBy() {
+        return lockedBy;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("purpose")
     private Optional<String> _getPurpose() {
         return purpose;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("placeholder")
+    private Optional<String> _getPlaceholder() {
+        return placeholder;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -337,7 +382,10 @@ public final class FormFieldUnknown {
                 && defaultValueEntry.equals(other.defaultValueEntry)
                 && actions.equals(other.actions)
                 && groupId.equals(other.groupId)
+                && assignment.equals(other.assignment)
+                && lockedBy.equals(other.lockedBy)
                 && purpose.equals(other.purpose)
+                && placeholder.equals(other.placeholder)
                 && createdBy.equals(other.createdBy)
                 && createdAt.equals(other.createdAt)
                 && filledBy.equals(other.filledBy)
@@ -363,7 +411,10 @@ public final class FormFieldUnknown {
                 this.defaultValueEntry,
                 this.actions,
                 this.groupId,
+                this.assignment,
+                this.lockedBy,
                 this.purpose,
+                this.placeholder,
                 this.createdBy,
                 this.createdAt,
                 this.filledBy,
@@ -414,7 +465,11 @@ public final class FormFieldUnknown {
     }
 
     public interface DefaultValueEntryStage {
-        RawValueStage defaultValueEntry(@NotNull FormValueEntry defaultValueEntry);
+        AssignmentStage defaultValueEntry(@NotNull FormValueEntry defaultValueEntry);
+    }
+
+    public interface AssignmentStage {
+        RawValueStage assignment(@NotNull FieldAssignment assignment);
     }
 
     public interface RawValueStage {
@@ -450,11 +505,23 @@ public final class FormFieldUnknown {
 
         _FinalStage groupId(Nullable<String> groupId);
 
+        _FinalStage lockedBy(Optional<FieldSignatureLock> lockedBy);
+
+        _FinalStage lockedBy(FieldSignatureLock lockedBy);
+
+        _FinalStage lockedBy(Nullable<FieldSignatureLock> lockedBy);
+
         _FinalStage purpose(Optional<String> purpose);
 
         _FinalStage purpose(String purpose);
 
         _FinalStage purpose(Nullable<String> purpose);
+
+        _FinalStage placeholder(Optional<String> placeholder);
+
+        _FinalStage placeholder(String placeholder);
+
+        _FinalStage placeholder(Nullable<String> placeholder);
 
         _FinalStage createdBy(Optional<String> createdBy);
 
@@ -509,6 +576,7 @@ public final class FormFieldUnknown {
                     NoExportStage,
                     ValueEntryStage,
                     DefaultValueEntryStage,
+                    AssignmentStage,
                     RawValueStage,
                     _FinalStage {
         private FormFieldRef ref;
@@ -527,6 +595,8 @@ public final class FormFieldUnknown {
 
         private FormValueEntry defaultValueEntry;
 
+        private FieldAssignment assignment;
+
         private String rawValue;
 
         private List<FormWidget> widgets = new ArrayList<>();
@@ -543,7 +613,11 @@ public final class FormFieldUnknown {
 
         private Optional<String> createdBy = Optional.empty();
 
+        private Optional<String> placeholder = Optional.empty();
+
         private Optional<String> purpose = Optional.empty();
+
+        private Optional<FieldSignatureLock> lockedBy = Optional.empty();
 
         private Optional<String> groupId = Optional.empty();
 
@@ -572,7 +646,10 @@ public final class FormFieldUnknown {
             defaultValueEntry(other.getDefaultValueEntry());
             actions(other.getActions());
             groupId(other.getGroupId());
+            assignment(other.getAssignment());
+            lockedBy(other.getLockedBy());
             purpose(other.getPurpose());
+            placeholder(other.getPlaceholder());
             createdBy(other.getCreatedBy());
             createdAt(other.getCreatedAt());
             filledBy(other.getFilledBy());
@@ -635,8 +712,15 @@ public final class FormFieldUnknown {
 
         @java.lang.Override
         @JsonSetter("defaultValueEntry")
-        public RawValueStage defaultValueEntry(@NotNull FormValueEntry defaultValueEntry) {
+        public AssignmentStage defaultValueEntry(@NotNull FormValueEntry defaultValueEntry) {
             this.defaultValueEntry = Objects.requireNonNull(defaultValueEntry, "defaultValueEntry must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("assignment")
+        public RawValueStage assignment(@NotNull FieldAssignment assignment) {
+            this.assignment = Objects.requireNonNull(assignment, "assignment must not be null");
             return this;
         }
 
@@ -822,6 +906,31 @@ public final class FormFieldUnknown {
         }
 
         @java.lang.Override
+        public _FinalStage placeholder(Nullable<String> placeholder) {
+            if (placeholder.isNull()) {
+                this.placeholder = null;
+            } else if (placeholder.isEmpty()) {
+                this.placeholder = Optional.empty();
+            } else {
+                this.placeholder = Optional.of(placeholder.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage placeholder(String placeholder) {
+            this.placeholder = Optional.ofNullable(placeholder);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "placeholder", nulls = Nulls.SKIP)
+        public _FinalStage placeholder(Optional<String> placeholder) {
+            this.placeholder = placeholder;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage purpose(Nullable<String> purpose) {
             if (purpose.isNull()) {
                 this.purpose = null;
@@ -843,6 +952,31 @@ public final class FormFieldUnknown {
         @JsonSetter(value = "purpose", nulls = Nulls.SKIP)
         public _FinalStage purpose(Optional<String> purpose) {
             this.purpose = purpose;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage lockedBy(Nullable<FieldSignatureLock> lockedBy) {
+            if (lockedBy.isNull()) {
+                this.lockedBy = null;
+            } else if (lockedBy.isEmpty()) {
+                this.lockedBy = Optional.empty();
+            } else {
+                this.lockedBy = Optional.of(lockedBy.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage lockedBy(FieldSignatureLock lockedBy) {
+            this.lockedBy = Optional.ofNullable(lockedBy);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "lockedBy", nulls = Nulls.SKIP)
+        public _FinalStage lockedBy(Optional<FieldSignatureLock> lockedBy) {
+            this.lockedBy = lockedBy;
             return this;
         }
 
@@ -949,7 +1083,10 @@ public final class FormFieldUnknown {
                     defaultValueEntry,
                     actions,
                     groupId,
+                    assignment,
+                    lockedBy,
                     purpose,
+                    placeholder,
                     createdBy,
                     createdAt,
                     filledBy,

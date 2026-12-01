@@ -39,11 +39,17 @@ public final class FormFieldDraftPushbutton {
 
     private final Optional<String> groupId;
 
+    private final Optional<FieldAssignment> assignment;
+
     private final Optional<String> purpose;
+
+    private final Optional<String> placeholder;
 
     private final Optional<FieldActionsPatch> actions;
 
     private final Optional<List<WidgetPlacement>> widgets;
+
+    private final Optional<Boolean> takesImage;
 
     private final Map<String, Object> additionalProperties;
 
@@ -55,9 +61,12 @@ public final class FormFieldDraftPushbutton {
             Optional<String> alternateName,
             Optional<String> mappingName,
             Optional<String> groupId,
+            Optional<FieldAssignment> assignment,
             Optional<String> purpose,
+            Optional<String> placeholder,
             Optional<FieldActionsPatch> actions,
             Optional<List<WidgetPlacement>> widgets,
+            Optional<Boolean> takesImage,
             Map<String, Object> additionalProperties) {
         this.name = name;
         this.readOnly = readOnly;
@@ -66,9 +75,12 @@ public final class FormFieldDraftPushbutton {
         this.alternateName = alternateName;
         this.mappingName = mappingName;
         this.groupId = groupId;
+        this.assignment = assignment;
         this.purpose = purpose;
+        this.placeholder = placeholder;
         this.actions = actions;
         this.widgets = widgets;
+        this.takesImage = takesImage;
         this.additionalProperties = additionalProperties;
     }
 
@@ -110,12 +122,25 @@ public final class FormFieldDraftPushbutton {
         return groupId;
     }
 
+    @JsonProperty("assignment")
+    public Optional<FieldAssignment> getAssignment() {
+        return assignment;
+    }
+
     @JsonIgnore
     public Optional<String> getPurpose() {
         if (purpose == null) {
             return Optional.empty();
         }
         return purpose;
+    }
+
+    @JsonIgnore
+    public Optional<String> getPlaceholder() {
+        if (placeholder == null) {
+            return Optional.empty();
+        }
+        return placeholder;
     }
 
     @JsonProperty("actions")
@@ -128,6 +153,14 @@ public final class FormFieldDraftPushbutton {
         return widgets;
     }
 
+    /**
+     * @return Make the push button an image field: the engine writes Acrobat's import-icon script as each widget's activation action. It needs a widget, and can't go beside a widget's <code>actions.activate</code> or <code>actions.mouseUp</code>.
+     */
+    @JsonProperty("takesImage")
+    public Optional<Boolean> getTakesImage() {
+        return takesImage;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("groupId")
     private Optional<String> _getGroupId() {
@@ -138,6 +171,12 @@ public final class FormFieldDraftPushbutton {
     @JsonProperty("purpose")
     private Optional<String> _getPurpose() {
         return purpose;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("placeholder")
+    private Optional<String> _getPlaceholder() {
+        return placeholder;
     }
 
     @java.lang.Override
@@ -159,9 +198,12 @@ public final class FormFieldDraftPushbutton {
                 && alternateName.equals(other.alternateName)
                 && mappingName.equals(other.mappingName)
                 && groupId.equals(other.groupId)
+                && assignment.equals(other.assignment)
                 && purpose.equals(other.purpose)
+                && placeholder.equals(other.placeholder)
                 && actions.equals(other.actions)
-                && widgets.equals(other.widgets);
+                && widgets.equals(other.widgets)
+                && takesImage.equals(other.takesImage);
     }
 
     @java.lang.Override
@@ -174,9 +216,12 @@ public final class FormFieldDraftPushbutton {
                 this.alternateName,
                 this.mappingName,
                 this.groupId,
+                this.assignment,
                 this.purpose,
+                this.placeholder,
                 this.actions,
-                this.widgets);
+                this.widgets,
+                this.takesImage);
     }
 
     @java.lang.Override
@@ -227,11 +272,21 @@ public final class FormFieldDraftPushbutton {
 
         _FinalStage groupId(Nullable<String> groupId);
 
+        _FinalStage assignment(Optional<FieldAssignment> assignment);
+
+        _FinalStage assignment(FieldAssignment assignment);
+
         _FinalStage purpose(Optional<String> purpose);
 
         _FinalStage purpose(String purpose);
 
         _FinalStage purpose(Nullable<String> purpose);
+
+        _FinalStage placeholder(Optional<String> placeholder);
+
+        _FinalStage placeholder(String placeholder);
+
+        _FinalStage placeholder(Nullable<String> placeholder);
 
         _FinalStage actions(Optional<FieldActionsPatch> actions);
 
@@ -240,17 +295,30 @@ public final class FormFieldDraftPushbutton {
         _FinalStage widgets(Optional<List<WidgetPlacement>> widgets);
 
         _FinalStage widgets(List<WidgetPlacement> widgets);
+
+        /**
+         * <p>Make the push button an image field: the engine writes Acrobat's import-icon script as each widget's activation action. It needs a widget, and can't go beside a widget's <code>actions.activate</code> or <code>actions.mouseUp</code>.</p>
+         */
+        _FinalStage takesImage(Optional<Boolean> takesImage);
+
+        _FinalStage takesImage(Boolean takesImage);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements NameStage, _FinalStage {
         private String name;
 
+        private Optional<Boolean> takesImage = Optional.empty();
+
         private Optional<List<WidgetPlacement>> widgets = Optional.empty();
 
         private Optional<FieldActionsPatch> actions = Optional.empty();
 
+        private Optional<String> placeholder = Optional.empty();
+
         private Optional<String> purpose = Optional.empty();
+
+        private Optional<FieldAssignment> assignment = Optional.empty();
 
         private Optional<String> groupId = Optional.empty();
 
@@ -278,9 +346,12 @@ public final class FormFieldDraftPushbutton {
             alternateName(other.getAlternateName());
             mappingName(other.getMappingName());
             groupId(other.getGroupId());
+            assignment(other.getAssignment());
             purpose(other.getPurpose());
+            placeholder(other.getPlaceholder());
             actions(other.getActions());
             widgets(other.getWidgets());
+            takesImage(other.getTakesImage());
             return this;
         }
 
@@ -288,6 +359,26 @@ public final class FormFieldDraftPushbutton {
         @JsonSetter("name")
         public _FinalStage name(@NotNull String name) {
             this.name = Objects.requireNonNull(name, "name must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Make the push button an image field: the engine writes Acrobat's import-icon script as each widget's activation action. It needs a widget, and can't go beside a widget's <code>actions.activate</code> or <code>actions.mouseUp</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage takesImage(Boolean takesImage) {
+            this.takesImage = Optional.ofNullable(takesImage);
+            return this;
+        }
+
+        /**
+         * <p>Make the push button an image field: the engine writes Acrobat's import-icon script as each widget's activation action. It needs a widget, and can't go beside a widget's <code>actions.activate</code> or <code>actions.mouseUp</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "takesImage", nulls = Nulls.SKIP)
+        public _FinalStage takesImage(Optional<Boolean> takesImage) {
+            this.takesImage = takesImage;
             return this;
         }
 
@@ -318,6 +409,31 @@ public final class FormFieldDraftPushbutton {
         }
 
         @java.lang.Override
+        public _FinalStage placeholder(Nullable<String> placeholder) {
+            if (placeholder.isNull()) {
+                this.placeholder = null;
+            } else if (placeholder.isEmpty()) {
+                this.placeholder = Optional.empty();
+            } else {
+                this.placeholder = Optional.of(placeholder.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage placeholder(String placeholder) {
+            this.placeholder = Optional.ofNullable(placeholder);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "placeholder", nulls = Nulls.SKIP)
+        public _FinalStage placeholder(Optional<String> placeholder) {
+            this.placeholder = placeholder;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage purpose(Nullable<String> purpose) {
             if (purpose.isNull()) {
                 this.purpose = null;
@@ -339,6 +455,19 @@ public final class FormFieldDraftPushbutton {
         @JsonSetter(value = "purpose", nulls = Nulls.SKIP)
         public _FinalStage purpose(Optional<String> purpose) {
             this.purpose = purpose;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage assignment(FieldAssignment assignment) {
+            this.assignment = Optional.ofNullable(assignment);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "assignment", nulls = Nulls.SKIP)
+        public _FinalStage assignment(Optional<FieldAssignment> assignment) {
+            this.assignment = assignment;
             return this;
         }
 
@@ -442,9 +571,12 @@ public final class FormFieldDraftPushbutton {
                     alternateName,
                     mappingName,
                     groupId,
+                    assignment,
                     purpose,
+                    placeholder,
                     actions,
                     widgets,
+                    takesImage,
                     additionalProperties);
         }
 

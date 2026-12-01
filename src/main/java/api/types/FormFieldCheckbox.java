@@ -51,7 +51,13 @@ public final class FormFieldCheckbox {
 
     private final Optional<String> groupId;
 
+    private final FieldAssignment assignment;
+
+    private final Optional<FieldSignatureLock> lockedBy;
+
     private final Optional<String> purpose;
+
+    private final Optional<String> placeholder;
 
     private final Optional<String> createdBy;
 
@@ -71,6 +77,8 @@ public final class FormFieldCheckbox {
 
     private final String exportValue;
 
+    private final boolean hasValuesList;
+
     private final Map<String, Object> additionalProperties;
 
     private FormFieldCheckbox(
@@ -86,7 +94,10 @@ public final class FormFieldCheckbox {
             FormValueEntry defaultValueEntry,
             Optional<PdfFieldActions> actions,
             Optional<String> groupId,
+            FieldAssignment assignment,
+            Optional<FieldSignatureLock> lockedBy,
             Optional<String> purpose,
+            Optional<String> placeholder,
             Optional<String> createdBy,
             Optional<OffsetDateTime> createdAt,
             Optional<String> filledBy,
@@ -96,6 +107,7 @@ public final class FormFieldCheckbox {
             List<FormFieldCheckboxWidgetsItem> widgets,
             boolean checked,
             String exportValue,
+            boolean hasValuesList,
             Map<String, Object> additionalProperties) {
         this.ref = ref;
         this.name = name;
@@ -109,7 +121,10 @@ public final class FormFieldCheckbox {
         this.defaultValueEntry = defaultValueEntry;
         this.actions = actions;
         this.groupId = groupId;
+        this.assignment = assignment;
+        this.lockedBy = lockedBy;
         this.purpose = purpose;
+        this.placeholder = placeholder;
         this.createdBy = createdBy;
         this.createdAt = createdAt;
         this.filledBy = filledBy;
@@ -119,6 +134,7 @@ public final class FormFieldCheckbox {
         this.widgets = widgets;
         this.checked = checked;
         this.exportValue = exportValue;
+        this.hasValuesList = hasValuesList;
         this.additionalProperties = additionalProperties;
     }
 
@@ -191,12 +207,33 @@ public final class FormFieldCheckbox {
         return groupId;
     }
 
+    @JsonProperty("assignment")
+    public FieldAssignment getAssignment() {
+        return assignment;
+    }
+
+    @JsonIgnore
+    public Optional<FieldSignatureLock> getLockedBy() {
+        if (lockedBy == null) {
+            return Optional.empty();
+        }
+        return lockedBy;
+    }
+
     @JsonIgnore
     public Optional<String> getPurpose() {
         if (purpose == null) {
             return Optional.empty();
         }
         return purpose;
+    }
+
+    @JsonIgnore
+    public Optional<String> getPlaceholder() {
+        if (placeholder == null) {
+            return Optional.empty();
+        }
+        return placeholder;
     }
 
     @JsonIgnore
@@ -262,6 +299,14 @@ public final class FormFieldCheckbox {
         return exportValue;
     }
 
+    /**
+     * @return Whether the field names its widgets' values in a list (<code>/Opt</code>), as Acrobat does for values that repeat or aren't plain names: each widget's <code>exportValue</code> is then the list's entry at its place, and its <code>onState</code> only a key.
+     */
+    @JsonProperty("hasValuesList")
+    public boolean getHasValuesList() {
+        return hasValuesList;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("alternateName")
     private Optional<String> _getAlternateName() {
@@ -281,9 +326,21 @@ public final class FormFieldCheckbox {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lockedBy")
+    private Optional<FieldSignatureLock> _getLockedBy() {
+        return lockedBy;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("purpose")
     private Optional<String> _getPurpose() {
         return purpose;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("placeholder")
+    private Optional<String> _getPlaceholder() {
+        return placeholder;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -346,7 +403,10 @@ public final class FormFieldCheckbox {
                 && defaultValueEntry.equals(other.defaultValueEntry)
                 && actions.equals(other.actions)
                 && groupId.equals(other.groupId)
+                && assignment.equals(other.assignment)
+                && lockedBy.equals(other.lockedBy)
                 && purpose.equals(other.purpose)
+                && placeholder.equals(other.placeholder)
                 && createdBy.equals(other.createdBy)
                 && createdAt.equals(other.createdAt)
                 && filledBy.equals(other.filledBy)
@@ -355,7 +415,8 @@ public final class FormFieldCheckbox {
                 && importedBy.equals(other.importedBy)
                 && widgets.equals(other.widgets)
                 && checked == other.checked
-                && exportValue.equals(other.exportValue);
+                && exportValue.equals(other.exportValue)
+                && hasValuesList == other.hasValuesList;
     }
 
     @java.lang.Override
@@ -373,7 +434,10 @@ public final class FormFieldCheckbox {
                 this.defaultValueEntry,
                 this.actions,
                 this.groupId,
+                this.assignment,
+                this.lockedBy,
                 this.purpose,
+                this.placeholder,
                 this.createdBy,
                 this.createdAt,
                 this.filledBy,
@@ -382,7 +446,8 @@ public final class FormFieldCheckbox {
                 this.importedBy,
                 this.widgets,
                 this.checked,
-                this.exportValue);
+                this.exportValue,
+                this.hasValuesList);
     }
 
     @java.lang.Override
@@ -425,7 +490,11 @@ public final class FormFieldCheckbox {
     }
 
     public interface DefaultValueEntryStage {
-        CheckedStage defaultValueEntry(@NotNull FormValueEntry defaultValueEntry);
+        AssignmentStage defaultValueEntry(@NotNull FormValueEntry defaultValueEntry);
+    }
+
+    public interface AssignmentStage {
+        CheckedStage assignment(@NotNull FieldAssignment assignment);
     }
 
     public interface CheckedStage {
@@ -433,7 +502,14 @@ public final class FormFieldCheckbox {
     }
 
     public interface ExportValueStage {
-        _FinalStage exportValue(@NotNull String exportValue);
+        HasValuesListStage exportValue(@NotNull String exportValue);
+    }
+
+    public interface HasValuesListStage {
+        /**
+         * <p>Whether the field names its widgets' values in a list (<code>/Opt</code>), as Acrobat does for values that repeat or aren't plain names: each widget's <code>exportValue</code> is then the list's entry at its place, and its <code>onState</code> only a key.</p>
+         */
+        _FinalStage hasValuesList(boolean hasValuesList);
     }
 
     public interface _FinalStage {
@@ -465,11 +541,23 @@ public final class FormFieldCheckbox {
 
         _FinalStage groupId(Nullable<String> groupId);
 
+        _FinalStage lockedBy(Optional<FieldSignatureLock> lockedBy);
+
+        _FinalStage lockedBy(FieldSignatureLock lockedBy);
+
+        _FinalStage lockedBy(Nullable<FieldSignatureLock> lockedBy);
+
         _FinalStage purpose(Optional<String> purpose);
 
         _FinalStage purpose(String purpose);
 
         _FinalStage purpose(Nullable<String> purpose);
+
+        _FinalStage placeholder(Optional<String> placeholder);
+
+        _FinalStage placeholder(String placeholder);
+
+        _FinalStage placeholder(Nullable<String> placeholder);
 
         _FinalStage createdBy(Optional<String> createdBy);
 
@@ -524,8 +612,10 @@ public final class FormFieldCheckbox {
                     NoExportStage,
                     ValueEntryStage,
                     DefaultValueEntryStage,
+                    AssignmentStage,
                     CheckedStage,
                     ExportValueStage,
+                    HasValuesListStage,
                     _FinalStage {
         private FormFieldRef ref;
 
@@ -543,9 +633,13 @@ public final class FormFieldCheckbox {
 
         private FormValueEntry defaultValueEntry;
 
+        private FieldAssignment assignment;
+
         private boolean checked;
 
         private String exportValue;
+
+        private boolean hasValuesList;
 
         private List<FormFieldCheckboxWidgetsItem> widgets = new ArrayList<>();
 
@@ -561,7 +655,11 @@ public final class FormFieldCheckbox {
 
         private Optional<String> createdBy = Optional.empty();
 
+        private Optional<String> placeholder = Optional.empty();
+
         private Optional<String> purpose = Optional.empty();
+
+        private Optional<FieldSignatureLock> lockedBy = Optional.empty();
 
         private Optional<String> groupId = Optional.empty();
 
@@ -590,7 +688,10 @@ public final class FormFieldCheckbox {
             defaultValueEntry(other.getDefaultValueEntry());
             actions(other.getActions());
             groupId(other.getGroupId());
+            assignment(other.getAssignment());
+            lockedBy(other.getLockedBy());
             purpose(other.getPurpose());
+            placeholder(other.getPlaceholder());
             createdBy(other.getCreatedBy());
             createdAt(other.getCreatedAt());
             filledBy(other.getFilledBy());
@@ -600,6 +701,7 @@ public final class FormFieldCheckbox {
             widgets(other.getWidgets());
             checked(other.getChecked());
             exportValue(other.getExportValue());
+            hasValuesList(other.getHasValuesList());
             return this;
         }
 
@@ -654,8 +756,15 @@ public final class FormFieldCheckbox {
 
         @java.lang.Override
         @JsonSetter("defaultValueEntry")
-        public CheckedStage defaultValueEntry(@NotNull FormValueEntry defaultValueEntry) {
+        public AssignmentStage defaultValueEntry(@NotNull FormValueEntry defaultValueEntry) {
             this.defaultValueEntry = Objects.requireNonNull(defaultValueEntry, "defaultValueEntry must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("assignment")
+        public CheckedStage assignment(@NotNull FieldAssignment assignment) {
+            this.assignment = Objects.requireNonNull(assignment, "assignment must not be null");
             return this;
         }
 
@@ -668,8 +777,19 @@ public final class FormFieldCheckbox {
 
         @java.lang.Override
         @JsonSetter("exportValue")
-        public _FinalStage exportValue(@NotNull String exportValue) {
+        public HasValuesListStage exportValue(@NotNull String exportValue) {
             this.exportValue = Objects.requireNonNull(exportValue, "exportValue must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether the field names its widgets' values in a list (<code>/Opt</code>), as Acrobat does for values that repeat or aren't plain names: each widget's <code>exportValue</code> is then the list's entry at its place, and its <code>onState</code> only a key.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("hasValuesList")
+        public _FinalStage hasValuesList(boolean hasValuesList) {
+            this.hasValuesList = hasValuesList;
             return this;
         }
 
@@ -848,6 +968,31 @@ public final class FormFieldCheckbox {
         }
 
         @java.lang.Override
+        public _FinalStage placeholder(Nullable<String> placeholder) {
+            if (placeholder.isNull()) {
+                this.placeholder = null;
+            } else if (placeholder.isEmpty()) {
+                this.placeholder = Optional.empty();
+            } else {
+                this.placeholder = Optional.of(placeholder.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage placeholder(String placeholder) {
+            this.placeholder = Optional.ofNullable(placeholder);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "placeholder", nulls = Nulls.SKIP)
+        public _FinalStage placeholder(Optional<String> placeholder) {
+            this.placeholder = placeholder;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage purpose(Nullable<String> purpose) {
             if (purpose.isNull()) {
                 this.purpose = null;
@@ -869,6 +1014,31 @@ public final class FormFieldCheckbox {
         @JsonSetter(value = "purpose", nulls = Nulls.SKIP)
         public _FinalStage purpose(Optional<String> purpose) {
             this.purpose = purpose;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage lockedBy(Nullable<FieldSignatureLock> lockedBy) {
+            if (lockedBy.isNull()) {
+                this.lockedBy = null;
+            } else if (lockedBy.isEmpty()) {
+                this.lockedBy = Optional.empty();
+            } else {
+                this.lockedBy = Optional.of(lockedBy.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage lockedBy(FieldSignatureLock lockedBy) {
+            this.lockedBy = Optional.ofNullable(lockedBy);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "lockedBy", nulls = Nulls.SKIP)
+        public _FinalStage lockedBy(Optional<FieldSignatureLock> lockedBy) {
+            this.lockedBy = lockedBy;
             return this;
         }
 
@@ -975,7 +1145,10 @@ public final class FormFieldCheckbox {
                     defaultValueEntry,
                     actions,
                     groupId,
+                    assignment,
+                    lockedBy,
                     purpose,
+                    placeholder,
                     createdBy,
                     createdAt,
                     filledBy,
@@ -985,6 +1158,7 @@ public final class FormFieldCheckbox {
                     widgets,
                     checked,
                     exportValue,
+                    hasValuesList,
                     additionalProperties);
         }
 
