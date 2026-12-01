@@ -59,6 +59,8 @@ public final class WidgetPlacement {
 
     private final Optional<WidgetPlacementCheckStyle> checkStyle;
 
+    private final Optional<WidgetPlacementLayout> layout;
+
     private final Map<String, Object> additionalProperties;
 
     private WidgetPlacement(
@@ -79,6 +81,7 @@ public final class WidgetPlacement {
             Optional<WidgetPlacementTextAlign> textAlign,
             Optional<String> caption,
             Optional<WidgetPlacementCheckStyle> checkStyle,
+            Optional<WidgetPlacementLayout> layout,
             Map<String, Object> additionalProperties) {
         this.page = page;
         this.rect = rect;
@@ -97,6 +100,7 @@ public final class WidgetPlacement {
         this.textAlign = textAlign;
         this.caption = caption;
         this.checkStyle = checkStyle;
+        this.layout = layout;
         this.additionalProperties = additionalProperties;
     }
 
@@ -209,6 +213,14 @@ public final class WidgetPlacement {
         return checkStyle;
     }
 
+    @JsonIgnore
+    public Optional<WidgetPlacementLayout> getLayout() {
+        if (layout == null) {
+            return Optional.empty();
+        }
+        return layout;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("color")
     private Optional<String> _getColor() {
@@ -257,6 +269,12 @@ public final class WidgetPlacement {
         return checkStyle;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("layout")
+    private Optional<WidgetPlacementLayout> _getLayout() {
+        return layout;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -285,7 +303,8 @@ public final class WidgetPlacement {
                 && fontColor.equals(other.fontColor)
                 && textAlign.equals(other.textAlign)
                 && caption.equals(other.caption)
-                && checkStyle.equals(other.checkStyle);
+                && checkStyle.equals(other.checkStyle)
+                && layout.equals(other.layout);
     }
 
     @java.lang.Override
@@ -307,7 +326,8 @@ public final class WidgetPlacement {
                 this.fontColor,
                 this.textAlign,
                 this.caption,
-                this.checkStyle);
+                this.checkStyle,
+                this.layout);
     }
 
     @java.lang.Override
@@ -411,11 +431,19 @@ public final class WidgetPlacement {
         _FinalStage checkStyle(WidgetPlacementCheckStyle checkStyle);
 
         _FinalStage checkStyle(Nullable<WidgetPlacementCheckStyle> checkStyle);
+
+        _FinalStage layout(Optional<WidgetPlacementLayout> layout);
+
+        _FinalStage layout(WidgetPlacementLayout layout);
+
+        _FinalStage layout(Nullable<WidgetPlacementLayout> layout);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements PageStage, _FinalStage {
         private PageRef page;
+
+        private Optional<WidgetPlacementLayout> layout = Optional.empty();
 
         private Optional<WidgetPlacementCheckStyle> checkStyle = Optional.empty();
 
@@ -473,6 +501,7 @@ public final class WidgetPlacement {
             textAlign(other.getTextAlign());
             caption(other.getCaption());
             checkStyle(other.getCheckStyle());
+            layout(other.getLayout());
             return this;
         }
 
@@ -480,6 +509,31 @@ public final class WidgetPlacement {
         @JsonSetter("page")
         public _FinalStage page(@NotNull PageRef page) {
             this.page = Objects.requireNonNull(page, "page must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage layout(Nullable<WidgetPlacementLayout> layout) {
+            if (layout.isNull()) {
+                this.layout = null;
+            } else if (layout.isEmpty()) {
+                this.layout = Optional.empty();
+            } else {
+                this.layout = Optional.of(layout.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage layout(WidgetPlacementLayout layout) {
+            this.layout = Optional.ofNullable(layout);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "layout", nulls = Nulls.SKIP)
+        public _FinalStage layout(Optional<WidgetPlacementLayout> layout) {
+            this.layout = layout;
             return this;
         }
 
@@ -807,6 +861,7 @@ public final class WidgetPlacement {
                     textAlign,
                     caption,
                     checkStyle,
+                    layout,
                     additionalProperties);
         }
 

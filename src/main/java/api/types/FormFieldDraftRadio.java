@@ -39,7 +39,11 @@ public final class FormFieldDraftRadio {
 
     private final Optional<String> groupId;
 
+    private final Optional<FieldAssignment> assignment;
+
     private final Optional<String> purpose;
+
+    private final Optional<String> placeholder;
 
     private final Optional<FieldActionsPatch> actions;
 
@@ -59,7 +63,9 @@ public final class FormFieldDraftRadio {
             Optional<String> alternateName,
             Optional<String> mappingName,
             Optional<String> groupId,
+            Optional<FieldAssignment> assignment,
             Optional<String> purpose,
+            Optional<String> placeholder,
             Optional<FieldActionsPatch> actions,
             Optional<List<WidgetPlacement>> widgets,
             Optional<Boolean> radiosInUnison,
@@ -72,7 +78,9 @@ public final class FormFieldDraftRadio {
         this.alternateName = alternateName;
         this.mappingName = mappingName;
         this.groupId = groupId;
+        this.assignment = assignment;
         this.purpose = purpose;
+        this.placeholder = placeholder;
         this.actions = actions;
         this.widgets = widgets;
         this.radiosInUnison = radiosInUnison;
@@ -118,12 +126,25 @@ public final class FormFieldDraftRadio {
         return groupId;
     }
 
+    @JsonProperty("assignment")
+    public Optional<FieldAssignment> getAssignment() {
+        return assignment;
+    }
+
     @JsonIgnore
     public Optional<String> getPurpose() {
         if (purpose == null) {
             return Optional.empty();
         }
         return purpose;
+    }
+
+    @JsonIgnore
+    public Optional<String> getPlaceholder() {
+        if (placeholder == null) {
+            return Optional.empty();
+        }
+        return placeholder;
     }
 
     @JsonProperty("actions")
@@ -158,6 +179,12 @@ public final class FormFieldDraftRadio {
         return purpose;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("placeholder")
+    private Optional<String> _getPlaceholder() {
+        return placeholder;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -177,7 +204,9 @@ public final class FormFieldDraftRadio {
                 && alternateName.equals(other.alternateName)
                 && mappingName.equals(other.mappingName)
                 && groupId.equals(other.groupId)
+                && assignment.equals(other.assignment)
                 && purpose.equals(other.purpose)
+                && placeholder.equals(other.placeholder)
                 && actions.equals(other.actions)
                 && widgets.equals(other.widgets)
                 && radiosInUnison.equals(other.radiosInUnison)
@@ -194,7 +223,9 @@ public final class FormFieldDraftRadio {
                 this.alternateName,
                 this.mappingName,
                 this.groupId,
+                this.assignment,
                 this.purpose,
+                this.placeholder,
                 this.actions,
                 this.widgets,
                 this.radiosInUnison,
@@ -249,11 +280,21 @@ public final class FormFieldDraftRadio {
 
         _FinalStage groupId(Nullable<String> groupId);
 
+        _FinalStage assignment(Optional<FieldAssignment> assignment);
+
+        _FinalStage assignment(FieldAssignment assignment);
+
         _FinalStage purpose(Optional<String> purpose);
 
         _FinalStage purpose(String purpose);
 
         _FinalStage purpose(Nullable<String> purpose);
+
+        _FinalStage placeholder(Optional<String> placeholder);
+
+        _FinalStage placeholder(String placeholder);
+
+        _FinalStage placeholder(Nullable<String> placeholder);
 
         _FinalStage actions(Optional<FieldActionsPatch> actions);
 
@@ -284,7 +325,11 @@ public final class FormFieldDraftRadio {
 
         private Optional<FieldActionsPatch> actions = Optional.empty();
 
+        private Optional<String> placeholder = Optional.empty();
+
         private Optional<String> purpose = Optional.empty();
+
+        private Optional<FieldAssignment> assignment = Optional.empty();
 
         private Optional<String> groupId = Optional.empty();
 
@@ -312,7 +357,9 @@ public final class FormFieldDraftRadio {
             alternateName(other.getAlternateName());
             mappingName(other.getMappingName());
             groupId(other.getGroupId());
+            assignment(other.getAssignment());
             purpose(other.getPurpose());
+            placeholder(other.getPlaceholder());
             actions(other.getActions());
             widgets(other.getWidgets());
             radiosInUnison(other.getRadiosInUnison());
@@ -380,6 +427,31 @@ public final class FormFieldDraftRadio {
         }
 
         @java.lang.Override
+        public _FinalStage placeholder(Nullable<String> placeholder) {
+            if (placeholder.isNull()) {
+                this.placeholder = null;
+            } else if (placeholder.isEmpty()) {
+                this.placeholder = Optional.empty();
+            } else {
+                this.placeholder = Optional.of(placeholder.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage placeholder(String placeholder) {
+            this.placeholder = Optional.ofNullable(placeholder);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "placeholder", nulls = Nulls.SKIP)
+        public _FinalStage placeholder(Optional<String> placeholder) {
+            this.placeholder = placeholder;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage purpose(Nullable<String> purpose) {
             if (purpose.isNull()) {
                 this.purpose = null;
@@ -401,6 +473,19 @@ public final class FormFieldDraftRadio {
         @JsonSetter(value = "purpose", nulls = Nulls.SKIP)
         public _FinalStage purpose(Optional<String> purpose) {
             this.purpose = purpose;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage assignment(FieldAssignment assignment) {
+            this.assignment = Optional.ofNullable(assignment);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "assignment", nulls = Nulls.SKIP)
+        public _FinalStage assignment(Optional<FieldAssignment> assignment) {
+            this.assignment = assignment;
             return this;
         }
 
@@ -504,7 +589,9 @@ public final class FormFieldDraftRadio {
                     alternateName,
                     mappingName,
                     groupId,
+                    assignment,
                     purpose,
+                    placeholder,
                     actions,
                     widgets,
                     radiosInUnison,

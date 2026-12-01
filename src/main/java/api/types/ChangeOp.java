@@ -70,6 +70,10 @@ public final class ChangeOp {
         return new ChangeOp(new FormsCopyValue(value));
     }
 
+    public static ChangeOp formsRepeat(ChangeOpFormsRepeat value) {
+        return new ChangeOp(new FormsRepeatValue(value));
+    }
+
     public static ChangeOp formsUpdate(ChangeOpFormsUpdate value) {
         return new ChangeOp(new FormsUpdateValue(value));
     }
@@ -104,6 +108,10 @@ public final class ChangeOp {
 
     public static ChangeOp formsSetSignatureAppearance(ChangeOpFormsSetSignatureAppearance value) {
         return new ChangeOp(new FormsSetSignatureAppearanceValue(value));
+    }
+
+    public static ChangeOp formsSetButtonImage(ChangeOpFormsSetButtonImage value) {
+        return new ChangeOp(new FormsSetButtonImageValue(value));
     }
 
     public static ChangeOp metadataUpdate(ChangeOpMetadataUpdate value) {
@@ -210,6 +218,10 @@ public final class ChangeOp {
         return value instanceof FormsCopyValue;
     }
 
+    public boolean isFormsRepeat() {
+        return value instanceof FormsRepeatValue;
+    }
+
     public boolean isFormsUpdate() {
         return value instanceof FormsUpdateValue;
     }
@@ -244,6 +256,10 @@ public final class ChangeOp {
 
     public boolean isFormsSetSignatureAppearance() {
         return value instanceof FormsSetSignatureAppearanceValue;
+    }
+
+    public boolean isFormsSetButtonImage() {
+        return value instanceof FormsSetButtonImageValue;
     }
 
     public boolean isMetadataUpdate() {
@@ -387,6 +403,13 @@ public final class ChangeOp {
         return Optional.empty();
     }
 
+    public Optional<ChangeOpFormsRepeat> getFormsRepeat() {
+        if (isFormsRepeat()) {
+            return Optional.of(((FormsRepeatValue) value).value);
+        }
+        return Optional.empty();
+    }
+
     public Optional<ChangeOpFormsUpdate> getFormsUpdate() {
         if (isFormsUpdate()) {
             return Optional.of(((FormsUpdateValue) value).value);
@@ -446,6 +469,13 @@ public final class ChangeOp {
     public Optional<ChangeOpFormsSetSignatureAppearance> getFormsSetSignatureAppearance() {
         if (isFormsSetSignatureAppearance()) {
             return Optional.of(((FormsSetSignatureAppearanceValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<ChangeOpFormsSetButtonImage> getFormsSetButtonImage() {
+        if (isFormsSetButtonImage()) {
+            return Optional.of(((FormsSetButtonImageValue) value).value);
         }
         return Optional.empty();
     }
@@ -606,6 +636,8 @@ public final class ChangeOp {
 
         T visitFormsCopy(ChangeOpFormsCopy formsCopy);
 
+        T visitFormsRepeat(ChangeOpFormsRepeat formsRepeat);
+
         T visitFormsUpdate(ChangeOpFormsUpdate formsUpdate);
 
         T visitFormsDelete(ChangeOpFormsDelete formsDelete);
@@ -623,6 +655,8 @@ public final class ChangeOp {
         T visitFormsUpdateWidget(ChangeOpFormsUpdateWidget formsUpdateWidget);
 
         T visitFormsSetSignatureAppearance(ChangeOpFormsSetSignatureAppearance formsSetSignatureAppearance);
+
+        T visitFormsSetButtonImage(ChangeOpFormsSetButtonImage formsSetButtonImage);
 
         T visitMetadataUpdate(ChangeOpMetadataUpdate metadataUpdate);
 
@@ -670,6 +704,7 @@ public final class ChangeOp {
         @JsonSubTypes.Type(FormsResetValue.class),
         @JsonSubTypes.Type(FormsCreateValue.class),
         @JsonSubTypes.Type(FormsCopyValue.class),
+        @JsonSubTypes.Type(FormsRepeatValue.class),
         @JsonSubTypes.Type(FormsUpdateValue.class),
         @JsonSubTypes.Type(FormsDeleteValue.class),
         @JsonSubTypes.Type(FormsAddWidgetValue.class),
@@ -679,6 +714,7 @@ public final class ChangeOp {
         @JsonSubTypes.Type(FormsReorderWidgetsValue.class),
         @JsonSubTypes.Type(FormsUpdateWidgetValue.class),
         @JsonSubTypes.Type(FormsSetSignatureAppearanceValue.class),
+        @JsonSubTypes.Type(FormsSetButtonImageValue.class),
         @JsonSubTypes.Type(MetadataUpdateValue.class),
         @JsonSubTypes.Type(MetadataUpdateCustomValue.class),
         @JsonSubTypes.Type(OutlineCreateValue.class),
@@ -1140,6 +1176,46 @@ public final class ChangeOp {
         }
     }
 
+    @JsonTypeName("forms.repeat")
+    @JsonIgnoreProperties("type")
+    private static final class FormsRepeatValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private ChangeOpFormsRepeat value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private FormsRepeatValue() {}
+
+        private FormsRepeatValue(ChangeOpFormsRepeat value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitFormsRepeat(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof FormsRepeatValue && equalTo((FormsRepeatValue) other);
+        }
+
+        private boolean equalTo(FormsRepeatValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "ChangeOp{" + "value: " + value + "}";
+        }
+    }
+
     @JsonTypeName("forms.update")
     @JsonIgnoreProperties("type")
     private static final class FormsUpdateValue implements Value {
@@ -1487,6 +1563,46 @@ public final class ChangeOp {
         }
 
         private boolean equalTo(FormsSetSignatureAppearanceValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "ChangeOp{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("forms.setButtonImage")
+    @JsonIgnoreProperties("type")
+    private static final class FormsSetButtonImageValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private ChangeOpFormsSetButtonImage value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private FormsSetButtonImageValue() {}
+
+        private FormsSetButtonImageValue(ChangeOpFormsSetButtonImage value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitFormsSetButtonImage(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof FormsSetButtonImageValue && equalTo((FormsSetButtonImageValue) other);
+        }
+
+        private boolean equalTo(FormsSetButtonImageValue other) {
             return value.equals(other.value);
         }
 

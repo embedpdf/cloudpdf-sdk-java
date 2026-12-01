@@ -59,6 +59,8 @@ public final class ChangeItemSkippedOp {
 
     public static final ChangeItemSkippedOp FORMS_CREATE = new ChangeItemSkippedOp(Value.FORMS_CREATE, "forms.create");
 
+    public static final ChangeItemSkippedOp FORMS_REPEAT = new ChangeItemSkippedOp(Value.FORMS_REPEAT, "forms.repeat");
+
     public static final ChangeItemSkippedOp PAGES_COPY = new ChangeItemSkippedOp(Value.PAGES_COPY, "pages.copy");
 
     public static final ChangeItemSkippedOp FORMS_RESTORE =
@@ -104,6 +106,9 @@ public final class ChangeItemSkippedOp {
     public static final ChangeItemSkippedOp PAGES_INSERT = new ChangeItemSkippedOp(Value.PAGES_INSERT, "pages.insert");
 
     public static final ChangeItemSkippedOp FORMS_RESET = new ChangeItemSkippedOp(Value.FORMS_RESET, "forms.reset");
+
+    public static final ChangeItemSkippedOp FORMS_SET_BUTTON_IMAGE =
+            new ChangeItemSkippedOp(Value.FORMS_SET_BUTTON_IMAGE, "forms.setButtonImage");
 
     public static final ChangeItemSkippedOp FORMS_ADD_WIDGET =
             new ChangeItemSkippedOp(Value.FORMS_ADD_WIDGET, "forms.addWidget");
@@ -190,6 +195,8 @@ public final class ChangeItemSkippedOp {
                 return visitor.visitPagesReorder();
             case FORMS_CREATE:
                 return visitor.visitFormsCreate();
+            case FORMS_REPEAT:
+                return visitor.visitFormsRepeat();
             case PAGES_COPY:
                 return visitor.visitPagesCopy();
             case FORMS_RESTORE:
@@ -224,6 +231,8 @@ public final class ChangeItemSkippedOp {
                 return visitor.visitPagesInsert();
             case FORMS_RESET:
                 return visitor.visitFormsReset();
+            case FORMS_SET_BUTTON_IMAGE:
+                return visitor.visitFormsSetButtonImage();
             case FORMS_ADD_WIDGET:
                 return visitor.visitFormsAddWidget();
             case ANNOTATIONS_CREATE:
@@ -281,6 +290,8 @@ public final class ChangeItemSkippedOp {
                 return PAGES_REORDER;
             case "forms.create":
                 return FORMS_CREATE;
+            case "forms.repeat":
+                return FORMS_REPEAT;
             case "pages.copy":
                 return PAGES_COPY;
             case "forms.restore":
@@ -315,6 +326,8 @@ public final class ChangeItemSkippedOp {
                 return PAGES_INSERT;
             case "forms.reset":
                 return FORMS_RESET;
+            case "forms.setButtonImage":
+                return FORMS_SET_BUTTON_IMAGE;
             case "forms.addWidget":
                 return FORMS_ADD_WIDGET;
             case "annotations.create":
@@ -353,6 +366,8 @@ public final class ChangeItemSkippedOp {
 
         FORMS_COPY,
 
+        FORMS_REPEAT,
+
         FORMS_UPDATE,
 
         FORMS_DELETE,
@@ -370,6 +385,8 @@ public final class ChangeItemSkippedOp {
         FORMS_UPDATE_WIDGET,
 
         FORMS_SET_SIGNATURE_APPEARANCE,
+
+        FORMS_SET_BUTTON_IMAGE,
 
         METADATA_UPDATE,
 
@@ -439,6 +456,8 @@ public final class ChangeItemSkippedOp {
 
         T visitFormsCopy();
 
+        T visitFormsRepeat();
+
         T visitFormsUpdate();
 
         T visitFormsDelete();
@@ -456,6 +475,8 @@ public final class ChangeItemSkippedOp {
         T visitFormsUpdateWidget();
 
         T visitFormsSetSignatureAppearance();
+
+        T visitFormsSetButtonImage();
 
         T visitMetadataUpdate();
 

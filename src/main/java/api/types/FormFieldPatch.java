@@ -38,7 +38,11 @@ public final class FormFieldPatch {
 
     private final Optional<String> groupId;
 
+    private final Optional<FieldAssignment> assignment;
+
     private final Optional<String> purpose;
+
+    private final Optional<String> placeholder;
 
     private final Optional<FieldActionsPatch> actions;
 
@@ -66,6 +70,8 @@ public final class FormFieldPatch {
 
     private final Optional<FormFieldFormatWritable> format;
 
+    private final Optional<Boolean> takesImage;
+
     private final Map<String, Object> additionalProperties;
 
     private FormFieldPatch(
@@ -76,7 +82,9 @@ public final class FormFieldPatch {
             Optional<String> alternateName,
             Optional<String> mappingName,
             Optional<String> groupId,
+            Optional<FieldAssignment> assignment,
             Optional<String> purpose,
+            Optional<String> placeholder,
             Optional<FieldActionsPatch> actions,
             Optional<FormFieldPatchKind> kind,
             Optional<FormFieldPatchDefaultValue> defaultValue,
@@ -90,6 +98,7 @@ public final class FormFieldPatch {
             Optional<Boolean> multiSelect,
             Optional<List<FormFieldPatchOptionsItem>> options,
             Optional<FormFieldFormatWritable> format,
+            Optional<Boolean> takesImage,
             Map<String, Object> additionalProperties) {
         this.name = name;
         this.readOnly = readOnly;
@@ -98,7 +107,9 @@ public final class FormFieldPatch {
         this.alternateName = alternateName;
         this.mappingName = mappingName;
         this.groupId = groupId;
+        this.assignment = assignment;
         this.purpose = purpose;
+        this.placeholder = placeholder;
         this.actions = actions;
         this.kind = kind;
         this.defaultValue = defaultValue;
@@ -112,6 +123,7 @@ public final class FormFieldPatch {
         this.multiSelect = multiSelect;
         this.options = options;
         this.format = format;
+        this.takesImage = takesImage;
         this.additionalProperties = additionalProperties;
     }
 
@@ -159,12 +171,25 @@ public final class FormFieldPatch {
         return groupId;
     }
 
+    @JsonProperty("assignment")
+    public Optional<FieldAssignment> getAssignment() {
+        return assignment;
+    }
+
     @JsonIgnore
     public Optional<String> getPurpose() {
         if (purpose == null) {
             return Optional.empty();
         }
         return purpose;
+    }
+
+    @JsonIgnore
+    public Optional<String> getPlaceholder() {
+        if (placeholder == null) {
+            return Optional.empty();
+        }
+        return placeholder;
     }
 
     @JsonProperty("actions")
@@ -241,6 +266,14 @@ public final class FormFieldPatch {
         return format;
     }
 
+    /**
+     * @return A push button's: <code>true</code> makes it an image field, writing Acrobat's import-icon script as the activation action of each widget whose press does nothing, and is refused while a widget's press runs another action. <code>false</code> takes the script off each widget whose press is exactly it.
+     */
+    @JsonProperty("takesImage")
+    public Optional<Boolean> getTakesImage() {
+        return takesImage;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("alternateName")
     private Optional<String> _getAlternateName() {
@@ -263,6 +296,12 @@ public final class FormFieldPatch {
     @JsonProperty("purpose")
     private Optional<String> _getPurpose() {
         return purpose;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("placeholder")
+    private Optional<String> _getPlaceholder() {
+        return placeholder;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -302,7 +341,9 @@ public final class FormFieldPatch {
                 && alternateName.equals(other.alternateName)
                 && mappingName.equals(other.mappingName)
                 && groupId.equals(other.groupId)
+                && assignment.equals(other.assignment)
                 && purpose.equals(other.purpose)
+                && placeholder.equals(other.placeholder)
                 && actions.equals(other.actions)
                 && kind.equals(other.kind)
                 && defaultValue.equals(other.defaultValue)
@@ -315,7 +356,8 @@ public final class FormFieldPatch {
                 && edit.equals(other.edit)
                 && multiSelect.equals(other.multiSelect)
                 && options.equals(other.options)
-                && format.equals(other.format);
+                && format.equals(other.format)
+                && takesImage.equals(other.takesImage);
     }
 
     @java.lang.Override
@@ -328,7 +370,9 @@ public final class FormFieldPatch {
                 this.alternateName,
                 this.mappingName,
                 this.groupId,
+                this.assignment,
                 this.purpose,
+                this.placeholder,
                 this.actions,
                 this.kind,
                 this.defaultValue,
@@ -341,7 +385,8 @@ public final class FormFieldPatch {
                 this.edit,
                 this.multiSelect,
                 this.options,
-                this.format);
+                this.format,
+                this.takesImage);
     }
 
     @java.lang.Override
@@ -369,7 +414,11 @@ public final class FormFieldPatch {
 
         private Optional<String> groupId = Optional.empty();
 
+        private Optional<FieldAssignment> assignment = Optional.empty();
+
         private Optional<String> purpose = Optional.empty();
+
+        private Optional<String> placeholder = Optional.empty();
 
         private Optional<FieldActionsPatch> actions = Optional.empty();
 
@@ -397,6 +446,8 @@ public final class FormFieldPatch {
 
         private Optional<FormFieldFormatWritable> format = Optional.empty();
 
+        private Optional<Boolean> takesImage = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -410,7 +461,9 @@ public final class FormFieldPatch {
             alternateName(other.getAlternateName());
             mappingName(other.getMappingName());
             groupId(other.getGroupId());
+            assignment(other.getAssignment());
             purpose(other.getPurpose());
+            placeholder(other.getPlaceholder());
             actions(other.getActions());
             kind(other.getKind());
             defaultValue(other.getDefaultValue());
@@ -424,6 +477,7 @@ public final class FormFieldPatch {
             multiSelect(other.getMultiSelect());
             options(other.getOptions());
             format(other.getFormat());
+            takesImage(other.getTakesImage());
             return this;
         }
 
@@ -537,6 +591,17 @@ public final class FormFieldPatch {
             return this;
         }
 
+        @JsonSetter(value = "assignment", nulls = Nulls.SKIP)
+        public Builder assignment(Optional<FieldAssignment> assignment) {
+            this.assignment = assignment;
+            return this;
+        }
+
+        public Builder assignment(FieldAssignment assignment) {
+            this.assignment = Optional.ofNullable(assignment);
+            return this;
+        }
+
         @JsonSetter(value = "purpose", nulls = Nulls.SKIP)
         public Builder purpose(Optional<String> purpose) {
             this.purpose = purpose;
@@ -555,6 +620,28 @@ public final class FormFieldPatch {
                 this.purpose = Optional.empty();
             } else {
                 this.purpose = Optional.of(purpose.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "placeholder", nulls = Nulls.SKIP)
+        public Builder placeholder(Optional<String> placeholder) {
+            this.placeholder = placeholder;
+            return this;
+        }
+
+        public Builder placeholder(String placeholder) {
+            this.placeholder = Optional.ofNullable(placeholder);
+            return this;
+        }
+
+        public Builder placeholder(Nullable<String> placeholder) {
+            if (placeholder.isNull()) {
+                this.placeholder = null;
+            } else if (placeholder.isEmpty()) {
+                this.placeholder = Optional.empty();
+            } else {
+                this.placeholder = Optional.of(placeholder.get());
             }
             return this;
         }
@@ -735,6 +822,20 @@ public final class FormFieldPatch {
             return this;
         }
 
+        /**
+         * <p>A push button's: <code>true</code> makes it an image field, writing Acrobat's import-icon script as the activation action of each widget whose press does nothing, and is refused while a widget's press runs another action. <code>false</code> takes the script off each widget whose press is exactly it.</p>
+         */
+        @JsonSetter(value = "takesImage", nulls = Nulls.SKIP)
+        public Builder takesImage(Optional<Boolean> takesImage) {
+            this.takesImage = takesImage;
+            return this;
+        }
+
+        public Builder takesImage(Boolean takesImage) {
+            this.takesImage = Optional.ofNullable(takesImage);
+            return this;
+        }
+
         public FormFieldPatch build() {
             return new FormFieldPatch(
                     name,
@@ -744,7 +845,9 @@ public final class FormFieldPatch {
                     alternateName,
                     mappingName,
                     groupId,
+                    assignment,
                     purpose,
+                    placeholder,
                     actions,
                     kind,
                     defaultValue,
@@ -758,6 +861,7 @@ public final class FormFieldPatch {
                     multiSelect,
                     options,
                     format,
+                    takesImage,
                     additionalProperties);
         }
 

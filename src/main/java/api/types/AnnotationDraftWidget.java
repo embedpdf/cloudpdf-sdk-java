@@ -112,6 +112,8 @@ public final class AnnotationDraftWidget {
 
     private final Optional<AnnotationDraftWidgetCheckStyle> checkStyle;
 
+    private final Optional<AnnotationDraftWidgetLayout> layout;
+
     private final Optional<Object> field;
 
     private final Optional<Object> fieldKind;
@@ -165,6 +167,7 @@ public final class AnnotationDraftWidget {
             Optional<AnnotationDraftWidgetTextAlign> textAlign,
             Optional<String> caption,
             Optional<AnnotationDraftWidgetCheckStyle> checkStyle,
+            Optional<AnnotationDraftWidgetLayout> layout,
             Optional<Object> field,
             Optional<Object> fieldKind,
             Optional<Object> hasMark,
@@ -213,6 +216,7 @@ public final class AnnotationDraftWidget {
         this.textAlign = textAlign;
         this.caption = caption;
         this.checkStyle = checkStyle;
+        this.layout = layout;
         this.field = field;
         this.fieldKind = fieldKind;
         this.hasMark = hasMark;
@@ -484,6 +488,14 @@ public final class AnnotationDraftWidget {
         return checkStyle;
     }
 
+    @JsonIgnore
+    public Optional<AnnotationDraftWidgetLayout> getLayout() {
+        if (layout == null) {
+            return Optional.empty();
+        }
+        return layout;
+    }
+
     @JsonProperty("field")
     public Optional<Object> getField() {
         return field;
@@ -589,6 +601,12 @@ public final class AnnotationDraftWidget {
         return checkStyle;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("layout")
+    private Optional<AnnotationDraftWidgetLayout> _getLayout() {
+        return layout;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -645,6 +663,7 @@ public final class AnnotationDraftWidget {
                 && textAlign.equals(other.textAlign)
                 && caption.equals(other.caption)
                 && checkStyle.equals(other.checkStyle)
+                && layout.equals(other.layout)
                 && field.equals(other.field)
                 && fieldKind.equals(other.fieldKind)
                 && hasMark.equals(other.hasMark);
@@ -697,6 +716,7 @@ public final class AnnotationDraftWidget {
                 this.textAlign,
                 this.caption,
                 this.checkStyle,
+                this.layout,
                 this.field,
                 this.fieldKind,
                 this.hasMark);
@@ -801,6 +821,8 @@ public final class AnnotationDraftWidget {
 
         private Optional<AnnotationDraftWidgetCheckStyle> checkStyle = Optional.empty();
 
+        private Optional<AnnotationDraftWidgetLayout> layout = Optional.empty();
+
         private Optional<Object> field = Optional.empty();
 
         private Optional<Object> fieldKind = Optional.empty();
@@ -857,6 +879,7 @@ public final class AnnotationDraftWidget {
             textAlign(other.getTextAlign());
             caption(other.getCaption());
             checkStyle(other.getCheckStyle());
+            layout(other.getLayout());
             field(other.getField());
             fieldKind(other.getFieldKind());
             hasMark(other.getHasMark());
@@ -1512,6 +1535,28 @@ public final class AnnotationDraftWidget {
             return this;
         }
 
+        @JsonSetter(value = "layout", nulls = Nulls.SKIP)
+        public Builder layout(Optional<AnnotationDraftWidgetLayout> layout) {
+            this.layout = layout;
+            return this;
+        }
+
+        public Builder layout(AnnotationDraftWidgetLayout layout) {
+            this.layout = Optional.ofNullable(layout);
+            return this;
+        }
+
+        public Builder layout(Nullable<AnnotationDraftWidgetLayout> layout) {
+            if (layout.isNull()) {
+                this.layout = null;
+            } else if (layout.isEmpty()) {
+                this.layout = Optional.empty();
+            } else {
+                this.layout = Optional.of(layout.get());
+            }
+            return this;
+        }
+
         @JsonSetter(value = "field", nulls = Nulls.SKIP)
         public Builder field(Optional<Object> field) {
             this.field = field;
@@ -1591,6 +1636,7 @@ public final class AnnotationDraftWidget {
                     textAlign,
                     caption,
                     checkStyle,
+                    layout,
                     field,
                     fieldKind,
                     hasMark,
