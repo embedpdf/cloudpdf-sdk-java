@@ -26,7 +26,7 @@ public class CloudPDFClientBuilder {
 
     private String token = null;
 
-    private String embedPdfVersion = "3.6";
+    private String embedPdfVersion = "3.7";
 
     private Environment environment = Environment.SAAS;
 
