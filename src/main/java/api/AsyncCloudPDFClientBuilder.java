@@ -26,7 +26,7 @@ public class AsyncCloudPDFClientBuilder {
 
     private String token = null;
 
-    private String embedPdfVersion = "3.8";
+    private String embedPdfVersion = "3.9";
 
     private Environment environment = Environment.SAAS;
 
