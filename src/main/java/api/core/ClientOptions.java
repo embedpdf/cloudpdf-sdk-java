@@ -49,7 +49,7 @@ public final class ClientOptions {
             {
                 put("X-Fern-Language", "JAVA");
                 put("X-Fern-SDK-Name", "com.cloudpdf:sdk");
-                put("X-Fern-SDK-Version", "3.10.0");
+                put("X-Fern-SDK-Version", "3.11.0");
             }
         });
         this.headerSuppliers = headerSuppliers;
